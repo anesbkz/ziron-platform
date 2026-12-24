@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   CROCKFORD_ALPHABET,
   CANONICAL_CATALOG_SKUS,
@@ -84,10 +86,20 @@ describe('ZIRON Product Code Generator - Phase 1 Test Suite', () => {
 
     it('validates canonical catalog SKUs successfully', () => {
       const validSkus = Object.keys(CANONICAL_CATALOG_SKUS);
+      expect(validSkus).toContain('ZR-1M-30C');
       expect(validSkus).toContain('ZR-PH01-30C');
       expect(validSkus).toContain('ZR-PH02-30C');
       expect(validSkus).toContain('ZR-PH03-30C');
       expect(validSkus).toContain('ZR-BNDL-90C');
+      expect(validSkus).not.toContain('ZR-3M-90C');
+
+      const batch1M = generateBatchProductCodes(5, 'ZR-1M-30C');
+      expect(batch1M).toHaveLength(5);
+      expect(batch1M[0].productSku).toBe('ZR-1M-30C');
+      expect(batch1M[0].phase).toBe(1);
+      expect(batch1M[0].code.startsWith('ZR-1M-')).toBe(true);
+      expect(batch1M[0].code).toHaveLength(20);
+      expect(batch1M[0].normalizedCode).toHaveLength(16);
 
       const batch = generateBatchProductCodes(5, 'ZR-PH01-30C');
       expect(batch).toHaveLength(5);
@@ -128,16 +140,31 @@ describe('ZIRON Product Code Generator - Phase 1 Test Suite', () => {
       expect(uniqueCodes.size).toBe(count);
     });
 
-    it('strictly follows the ZR-<PHASE>-<XXXX>-<XXXX>-<XXXX> format', () => {
+    it('strictly follows the ZR-<PREFIX>-<XXXX>-<XXXX>-<XXXX> format', () => {
+      const sample1M = generateSecureProductCode('1M');
       const samplePh1 = generateSecureProductCode('PH01');
       const samplePh2 = generateSecureProductCode('PH02');
       const samplePh3 = generateSecureProductCode('PH03');
       const sampleBndl = generateSecureProductCode('BNDL');
 
-      expect(isValidProductCodeFormat(samplePh1)).toBe(true);
-      expect(isValidProductCodeFormat(samplePh2)).toBe(true);
-      expect(isValidProductCodeFormat(samplePh3)).toBe(true);
-      expect(isValidProductCodeFormat(sampleBndl)).toBe(true);
+      expect(isValidProductCodeFormat(sample1M)).toBe(true);
+      expect(sample1M).toHaveLength(20);
+      expect(normalizeProductCode(sample1M)).toHaveLength(16);
+
+      for (const legacy of [samplePh1, samplePh2, samplePh3, sampleBndl]) {
+        expect(isValidProductCodeFormat(legacy)).toBe(true);
+        expect(legacy).toHaveLength(22);
+        expect(normalizeProductCode(legacy)).toHaveLength(18);
+      }
+
+      // Rejects invalid prefixes, wrong lengths, and characters excluded by [2-9A-HJ-NP-Z]
+      expect(isValidProductCodeFormat('ZR-3M-7K9A-3F2W-M8PX')).toBe(false);
+      expect(isValidProductCodeFormat('ZR-XX-7K9A-3F2W-M8PX')).toBe(false);
+      expect(isValidProductCodeFormat('ZR-1M-7K9A-3F2W')).toBe(false);
+      expect(isValidProductCodeFormat('ZR-1M-0K9A-3F2W-M8PX')).toBe(false);
+      expect(isValidProductCodeFormat('ZR-1M-1K9A-3F2W-M8PX')).toBe(false);
+      expect(isValidProductCodeFormat('ZR-1M-IK9A-3F2W-M8PX')).toBe(false);
+      expect(isValidProductCodeFormat('ZR-1M-OK9A-3F2W-M8PX')).toBe(false);
     });
 
     it('only uses the Crockford Base32 alphabet (excluding I, L, O, U)', () => {
@@ -355,6 +382,84 @@ describe('ZIRON Product Code Generator - Phase 1 Test Suite', () => {
       });
       expect(statusLog.action).toBe('BATCH_STATUS_CHANGED');
       expect(statusLog.metadata.newStatus).toBe('DISABLED');
+    });
+  });
+
+  // =========================================================================
+  // I. DECISION B — ZR-1M-30C ARCHITECTURE & BACKEND PARITY
+  // =========================================================================
+  describe('I. Decision B (ZR-1M-30C) Architecture & Backend Parity', () => {
+    it('maps ZR-1M-30C to prefix 1M with phase 1 and excludes ZR-3M-90C from manufacturing SKUs', () => {
+      expect(CANONICAL_CATALOG_SKUS['ZR-1M-30C']).toEqual({
+        name: 'ZIRON 1 Month (30 Capsules)',
+        phasePrefix: '1M',
+        phase: 1,
+      });
+      expect(CANONICAL_CATALOG_SKUS['ZR-3M-90C']).toBeUndefined();
+      expect(() => generateBatchProductCodes(1, 'ZR-3M-90C')).toThrow(/Invalid SKU/);
+    });
+
+    it('preserves exact backend CANONICAL_CATALOG_SKUS parity and enforces batch/code SKU match guard', () => {
+      const functionsIndex = fs.readFileSync(
+        path.resolve(process.cwd(), 'functions/src/index.ts'),
+        'utf-8'
+      );
+
+      expect(functionsIndex).toContain(
+        "'ZR-1M-30C': { name: 'ZIRON 1 Month (30 Capsules)', phasePrefix: '1M', phase: 1 }"
+      );
+      expect(functionsIndex).toContain(
+        "'ZR-PH01-30C': { name: 'ZIRON Phase 01 (30 Capsules)', phasePrefix: 'PH01', phase: 1 }"
+      );
+      expect(functionsIndex).toContain(
+        "'ZR-PH02-30C': { name: 'ZIRON Phase 02 (30 Capsules)', phasePrefix: 'PH02', phase: 2 }"
+      );
+      expect(functionsIndex).toContain(
+        "'ZR-PH03-30C': { name: 'ZIRON Phase 03 (30 Capsules)', phasePrefix: 'PH03', phase: 3 }"
+      );
+      expect(functionsIndex).toContain(
+        "'ZR-BNDL-90C': { name: 'ZIRON Complete Bundle (90 Capsules)', phasePrefix: 'BNDL', phase: 1 }"
+      );
+
+      const catalogBlockMatch = functionsIndex.match(
+        /export const CANONICAL_CATALOG_SKUS[\s\S]*?};/
+      );
+      expect(catalogBlockMatch).not.toBeNull();
+      expect(catalogBlockMatch![0]).not.toContain('ZR-3M-90C');
+
+      // Backend mismatch guard inside generateProductCodes
+      expect(functionsIndex).toContain('if (batchData.productSku !== productSku)');
+    });
+
+    it('keeps ZR-1M and legacy codes compatible with verifyContainerCode and activateContainerCode normalization', () => {
+      const verifyRawPattern = /^[A-Z0-9-]+$/;
+      const samples = [
+        generateSecureProductCode('1M'),
+        generateSecureProductCode('PH01'),
+        generateSecureProductCode('PH02'),
+        generateSecureProductCode('PH03'),
+        generateSecureProductCode('BNDL'),
+      ];
+
+      for (const raw of samples) {
+        expect(raw.length).toBeGreaterThanOrEqual(5);
+        expect(raw.length).toBeLessThanOrEqual(64);
+        expect(verifyRawPattern.test(raw)).toBe(true);
+        const normalized = normalizeProductCode(raw);
+        expect(normalized).toBe(raw.replace(/-/g, ''));
+      }
+
+      // Lowercase / spaced customer input normalizes identically
+      expect(normalizeProductCode(' zr-1m-7k9a-3f2w-m8px ')).toBe('ZR1M7K9A3F2WM8PX');
+      expect(normalizeProductCode(' zr-ph01-7k9a-3f2w-m8px ')).toBe('ZRPH017K9A3F2WM8PX');
+
+      // Distinct container counting across mixed ZR-1M and legacy activations unlocks School at 3 containers
+      const distinct = new Set<string>([
+        normalizeProductCode('ZR-1M-7K9A-3F2W-M8PX'),
+        normalizeProductCode('ZR-1M-4M2N-9Q8R-6K3V'),
+        normalizeProductCode('ZR-PH01-2B5C-8D3E-9F4G'),
+      ]);
+      expect(distinct.size).toBe(3);
     });
   });
 });

@@ -362,6 +362,7 @@ export const CANONICAL_CATALOG_SKUS: Record<
   string,
   { name: string; phasePrefix: string; phase: number }
 > = {
+  'ZR-1M-30C': { name: 'ZIRON 1 Month (30 Capsules)', phasePrefix: '1M', phase: 1 },
   'ZR-PH01-30C': { name: 'ZIRON Phase 01 (30 Capsules)', phasePrefix: 'PH01', phase: 1 },
   'ZR-PH02-30C': { name: 'ZIRON Phase 02 (30 Capsules)', phasePrefix: 'PH02', phase: 2 },
   'ZR-PH03-30C': { name: 'ZIRON Phase 03 (30 Capsules)', phasePrefix: 'PH03', phase: 3 },
@@ -396,7 +397,7 @@ export function generateCrockfordSegment(length: number): string {
 
 /**
  * Generates a human-readable, cryptographically secure ZIRON container serial.
- * Format: ZR-<PHASE>-<XXXX>-<XXXX>-<XXXX> (e.g., ZR-PH01-7K9A-3F2W-M8PX)
+ * Format: ZR-<PREFIX>-<XXXX>-<XXXX>-<XXXX> (e.g., ZR-1M-7K9A-3F2W-M8PX or ZR-PH01-7K9A-3F2W-M8PX)
  */
 export function generateSecureProductCode(phasePrefix: string): string {
   const seg1 = generateCrockfordSegment(4);
@@ -963,6 +964,13 @@ export const generateProductCodes = functions.https.onCall(async (data, context)
     throw new functions.https.HttpsError(
       'failed-precondition',
       `Batch "${batchId}" is not ACTIVE (current status: ${batchData.status}). Codes can only be generated for ACTIVE batches.`
+    );
+  }
+
+  if (batchData.productSku !== productSku) {
+    throw new functions.https.HttpsError(
+      'failed-precondition',
+      `Product SKU "${productSku}" does not match batch "${batchId}" SKU ("${batchData.productSku}").`
     );
   }
 

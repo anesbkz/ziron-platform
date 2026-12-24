@@ -446,7 +446,7 @@ export const RegisterPage: React.FC = () => {
                       type="text"
                       value={serialCode}
                       onChange={(e) => setSerialCode(e.target.value.toUpperCase())}
-                      placeholder="ZR-XXXX-XXXX-XXXX"
+                      placeholder="ZR-1M-XXXX-XXXX-XXXX"
                       helperText="Optional at registration. Can be activated anytime."
                     />
                   </div>

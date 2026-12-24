@@ -183,7 +183,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       subtitle:
         'Inspect your container verification code to confirm product authenticity.',
       inputLabel: 'Unique Product Verification Code',
-      inputPlaceholder: 'ZR-XXXX-XXXX-XXXX',
+      inputPlaceholder: 'ZR-1M-XXXX-XXXX-XXXX',
       verifyButton: 'Verify Authenticity',
       scanQrButton: 'Scan QR Code',
       backendIntegrationNotice:
@@ -423,7 +423,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       subtitle:
         'Vérifiez le code figurant sur votre contenant pour confirmer son authenticité.',
       inputLabel: 'Code Unique de Vérification du Produit',
-      inputPlaceholder: 'ZR-XXXX-XXXX-XXXX',
+      inputPlaceholder: 'ZR-1M-XXXX-XXXX-XXXX',
       verifyButton: 'Vérifier l’Authenticité',
       scanQrButton: 'Scanner le Code QR',
       backendIntegrationNotice:
@@ -663,7 +663,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       subtitle:
         'افحص رمز التحقق الموجود على عبوتك للتأكد من أصالة المنتج.',
       inputLabel: 'رمز التحقق الفريد للمنتج',
-      inputPlaceholder: 'ZR-XXXX-XXXX-XXXX',
+      inputPlaceholder: 'ZR-1M-XXXX-XXXX-XXXX',
       verifyButton: 'التحقق من الأصالة',
       scanQrButton: 'مسح الرمز البصري QR',
       backendIntegrationNotice:

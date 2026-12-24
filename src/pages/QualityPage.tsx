@@ -208,7 +208,7 @@ export const QualityPage: React.FC = () => {
               </h3>
             </div>
             <div className="text-xs font-mono bg-gray-100 px-3 py-1.5 text-gray-700 border border-gray-200">
-              SERIAL TEMPLATE: ZR-XXXX-XXXX-XXXX
+              SERIAL TEMPLATE: ZR-1M-XXXX-XXXX-XXXX
             </div>
           </div>
 
@@ -218,7 +218,7 @@ export const QualityPage: React.FC = () => {
                 {locale === 'ar' ? 'تنسيق المعرّف:' : locale === 'fr' ? 'Format Identifiant :' : 'Identifier Format:'}
               </div>
               <div className="font-mono font-bold text-[#0B2346]">
-                {locale === 'ar' ? '16 حرفًا أبجديًا رقميًا' : locale === 'fr' ? '16 Caractères Alphanumériques' : '16-Char Alphanumeric'}
+                {locale === 'ar' ? '16 حرفًا أبجديًا رقميًا (20 مع الشرطات) · السابق: 18 (22 مع الشرطات)' : locale === 'fr' ? '16 Car. Alphanum. (20 avec tirets) · Ancien : 18 (22 avec tirets)' : '16-Char Alphanum. (20 w/ hyphens) · Legacy: 18 (22 w/ hyphens)'}
               </div>
               <div className="text-[10px] text-gray-400 mt-1">
                 {locale === 'ar' ? 'تشفير عالي التشتت' : locale === 'fr' ? 'Graine cryptographique robuste' : 'High-entropy cryptographic seed'}

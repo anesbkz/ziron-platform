@@ -4,15 +4,21 @@ import { getPublicTranslations } from '@/lib/i18n/publicTranslations';
 import { Button } from '@/components/design-system/Button';
 import { GridPattern } from '@/components/design-system/GridPattern';
 import { Alert } from '@/components/design-system/Alert';
+import { RestartSubNav } from '@/components/navigation/RestartSubNav';
+import { RESTART_FUND_TRANSLATIONS } from '@/lib/i18n/restartFundTranslations';
+import { Coins, ArrowRight } from 'lucide-react';
 
 export const RestartPage: React.FC = () => {
-  const { locale, navigate } = useI18n();
+  const { locale, navigate, content } = useI18n();
   const t = getPublicTranslations(locale);
   const r = t.restart;
+  const rf = RESTART_FUND_TRANSLATIONS[locale];
 
   return (
-    <div className="py-12 bg-[#F5F7FA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="bg-[#F5F7FA]">
+      <RestartSubNav activeItem="overview" />
+      <div className="py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* SECTION 1: HEADER DOSSIER */}
         <section className="bg-white border border-[#E2E8F0] p-6 sm:p-12 relative overflow-hidden">
           <GridPattern />
@@ -283,6 +289,39 @@ export const RestartPage: React.FC = () => {
             </Button>
           </div>
         </section>
+
+        {/* SECTION 7: RESTART FUND LINK (PRESERVES EXISTING TRANSLATIONS & CLOSED STATUS) */}
+        <section id="public-restart-fund-link-section" className="bg-amber-50/60 border border-amber-300 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl text-start">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest bg-amber-600 text-white font-bold px-2.5 py-0.5">
+                <Coins className="w-3 h-3" />
+                <span>{rf.hero.eyebrow}</span>
+              </span>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-rose-800 bg-rose-100 border border-rose-200 font-bold px-2 py-0.5">
+                {rf.hero.statusBadge}
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-[#0B2346] tracking-tight">
+              {content.nav.restartFund || rf.navigation.restartFund}
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+              {rf.hero.headline}
+            </p>
+          </div>
+
+          <Button
+            id="public-restart-view-fund-btn"
+            variant="outline"
+            size="md"
+            onClick={() => navigate('restart/fund')}
+            className="border-amber-500 bg-white text-amber-950 hover:bg-amber-100 font-mono text-xs font-bold uppercase tracking-wider shrink-0 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>{content.nav.restartFund || rf.navigation.restartFund}</span>
+            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+          </Button>
+        </section>
+      </div>
       </div>
     </div>
   );

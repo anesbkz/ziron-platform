@@ -63,20 +63,36 @@ import { AdminPlaceholderPage } from '@/pages/admin/AdminPlaceholderPage';
 import { AdminRouteGuard } from '@/components/guards/AdminRouteGuard';
 
 function RouterOutlet() {
-  const { route, locale } = useI18n();
+  const { route, locale, content } = useI18n();
   const { user } = useAuth();
 
   // ZIRON Restart Fund route (/restart/fund and /app/restart/fund)
   if (route === 'restart/fund' || route === 'app/restart/fund') {
+    const neutralTitle = `${content.nav.restartFund || 'Restart Fund'} | ZIRON`;
+    const isPrivateAlias = route === 'app/restart/fund';
+    const fundSeoNode = isPrivateAlias ? (
+      <SeoHead noindex title={neutralTitle} />
+    ) : (
+      <SeoHead
+        title={neutralTitle}
+        ogType="website"
+        route="restart/fund"
+        locale={locale}
+        structuredData={generateBreadcrumbSchema('restart/fund', neutralTitle, locale)}
+      />
+    );
+
     if (user) {
       return (
         <CustomerAppShell>
+          {fundSeoNode}
           <RestartFundPage />
         </CustomerAppShell>
       );
     }
     return (
       <PublicShell>
+        {fundSeoNode}
         <RestartFundPage />
       </PublicShell>
     );
@@ -414,7 +430,6 @@ function RouterOutlet() {
     case 'shop':
     case 'about':
     case 'restart':
-    case 'restart/fund':
     case 'faq':
     case '': {
       const normalizedRoute = route === 'verify-certificate' ? 'verify/certificate' : route;
@@ -482,9 +497,6 @@ function RouterOutlet() {
           break;
         case 'restart':
           publicContent = <RestartPage />;
-          break;
-        case 'restart/fund':
-          publicContent = <RestartFundPage />;
           break;
         case 'faq':
           publicContent = <FaqPage />;

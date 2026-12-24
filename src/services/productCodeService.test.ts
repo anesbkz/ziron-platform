@@ -15,6 +15,7 @@ vi.mock('firebase/functions', () => ({
   httpsCallable: vi.fn((_functions, functionName) => {
     return async (data: any) => {
       if (functionName === 'generateProductCodes') {
+        const prefix = data.productSku === 'ZR-1M-30C' ? '1M' : 'PH01';
         return {
           data: {
             success: true,
@@ -22,7 +23,7 @@ vi.mock('firebase/functions', () => ({
             batchNumber: 'LOT-ZR26-001',
             productSku: data.productSku,
             quantity: data.quantity,
-            codes: Array.from({ length: data.quantity }, (_, i) => `ZR-PH01-TEST-${i}`),
+            codes: Array.from({ length: data.quantity }, (_, i) => `ZR-${prefix}-TEST-${i}`),
           },
         };
       }
@@ -180,6 +181,27 @@ describe('ProductCodeService Client Layer (Phase 2)', () => {
       expect(result.quantity).toBe(5);
       expect(result.codes).toHaveLength(5);
       expect(result.codes[0]).toBe('ZR-PH01-TEST-0');
+    });
+
+    it('supports ZR-1M-30C batch creation and code generation', async () => {
+      const batchRes = await createProductBatch({
+        productSku: 'ZR-1M-30C',
+        batchNumber: 'LOT-ZR1M-26A',
+        manufactureDate: '2026-12-24',
+        expiryDate: '2028-12-24',
+      });
+      expect(batchRes.success).toBe(true);
+      expect(batchRes.productSku).toBe('ZR-1M-30C');
+
+      const genRes = await generateProductCodes({
+        quantity: 3,
+        productSku: 'ZR-1M-30C',
+        batchId: batchRes.batchId,
+      });
+      expect(genRes.success).toBe(true);
+      expect(genRes.productSku).toBe('ZR-1M-30C');
+      expect(genRes.codes).toHaveLength(3);
+      expect(genRes.codes[0]).toBe('ZR-1M-TEST-0');
     });
 
     it('createProductBatch creates a new batch via Cloud Function', async () => {

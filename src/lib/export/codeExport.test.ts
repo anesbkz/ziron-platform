@@ -335,4 +335,73 @@ describe('ZIRON Commercial Code Export Engine (Phase 2)', () => {
       expect(result.filename).toBe('ZIRON_CODES_ZR-PH01-30C_LOT-ZR26-09A_3.json');
     });
   });
+
+  // =========================================================================
+  // 6. DECISION B — ZR-1M-30C EXPORT COMPATIBILITY
+  // =========================================================================
+  describe('6. Decision B (ZR-1M-30C) CSV & JSON Export Compatibility', () => {
+    const batch1M: ProductBatch = {
+      ...mockBatch,
+      id: 'batch-1m-001',
+      batchNumber: 'LOT-ZR1M-26A',
+      productSku: 'ZR-1M-30C',
+      productName: 'ZIRON 1 Month (30 Capsules)',
+      totalCodes: 2,
+    };
+
+    const codes1M: ProductCode[] = [
+      {
+        id: 'ZR-1M-7K9A-3F2W-M8PX',
+        code: 'ZR-1M-7K9A-3F2W-M8PX',
+        normalizedCode: 'ZR1M7K9A3F2WM8PX',
+        batchId: 'batch-1m-001',
+        batchNumber: 'LOT-ZR1M-26A',
+        productSku: 'ZR-1M-30C',
+        phase: 1,
+        status: 'UNUSED',
+        isActivated: false,
+        grantsSchoolAccess: true,
+        grantsCommunityAccess: true,
+        createdAt: '2026-12-24T08:00:00Z',
+      },
+      {
+        id: 'ZR-1M-4M2N-9Q8R-6K3V',
+        code: 'ZR-1M-4M2N-9Q8R-6K3V',
+        normalizedCode: 'ZR1M4M2N9Q8R6K3V',
+        batchId: 'batch-1m-001',
+        batchNumber: 'LOT-ZR1M-26A',
+        productSku: 'ZR-1M-30C',
+        phase: 1,
+        status: 'UNUSED',
+        isActivated: false,
+        grantsSchoolAccess: true,
+        grantsCommunityAccess: true,
+        createdAt: '2026-12-24T08:00:00Z',
+      },
+    ];
+
+    it('exports ZR-1M-30C batch codes to CSV and JSON with correct filenames and verification URLs', () => {
+      const csv = generateCodesCsv(batch1M, codes1M);
+      expect(csv.filename).toBe('ZIRON_CODES_ZR-1M-30C_LOT-ZR1M-26A_2.csv');
+      expect(csv.rowCount).toBe(2);
+      expect(csv.csvString).toContain('# Product_SKU: ZR-1M-30C');
+      expect(csv.csvString).toContain('1,ZR-1M-7K9A-3F2W-M8PX,ZR-1M-30C');
+      expect(csv.csvString).toContain('https://ziron.bio/verify?code=ZR-1M-7K9A-3F2W-M8PX');
+
+      const json = generateCodesJson(batch1M, codes1M);
+      expect(json.filename).toBe('ZIRON_CODES_ZR-1M-30C_LOT-ZR1M-26A_2.json');
+      expect(json.data.batch.productSku).toBe('ZR-1M-30C');
+      expect(json.data.codes[0].code).toBe('ZR-1M-7K9A-3F2W-M8PX');
+      expect(json.data.codes[0].productSku).toBe('ZR-1M-30C');
+      expect(json.data.codes[0].verificationUrl).toBe('https://ziron.bio/verify?code=ZR-1M-7K9A-3F2W-M8PX');
+    });
+
+    it('rejects exporting legacy ZR-PH01-30C codes under a ZR-1M-30C batch', () => {
+      const mismatched = [
+        codes1M[0],
+        { ...mockCodes[0], batchId: 'batch-1m-001' },
+      ];
+      expect(() => validateExportBatch(batch1M, mismatched)).toThrow(ExportValidationError);
+    });
+  });
 });

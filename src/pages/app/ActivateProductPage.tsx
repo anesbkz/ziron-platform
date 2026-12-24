@@ -226,10 +226,10 @@ export const ActivateProductPage: React.FC = () => {
                 </div>
                 <p className="mt-2 text-[11px] text-gray-500 font-mono">
                   {locale === 'ar'
-                    ? 'ابحث عن الرمز الأبجدي الرقمي المكون من 12 إلى 16 حرفاً على شريط الأمان الفضي للعبوة.'
+                    ? 'ابحث عن الرمز الأبجدي الرقمي على شريط الأمان الفضي للعبوة: 16 حرفاً (20 مع الشرطات، ZR-1M-XXXX-XXXX-XXXX) أو 18 حرفاً (22 مع الشرطات) للرموز السابقة (PH01/PH02/PH03/BNDL).'
                     : locale === 'fr'
-                    ? 'Recherchez le code alphanumérique de 12 à 16 caractères sur le sceau inviolable de votre flacon.'
-                    : 'Look for the 12 to 16-character alphanumeric code on your container\'s tamper-evident foil seal.'}
+                    ? 'Recherchez le code alphanumérique sur le sceau inviolable : 16 caractères (20 avec tirets, ZR-1M-XXXX-XXXX-XXXX) ou 18 caractères (22 avec tirets) pour les anciens codes (PH01/PH02/PH03/BNDL).'
+                    : 'Look for the alphanumeric code on your container\'s tamper-evident foil seal: 16 characters (20 with hyphens, ZR-1M-XXXX-XXXX-XXXX) or 18 characters (22 with hyphens) for legacy codes (PH01/PH02/PH03/BNDL).'}
                 </p>
               </div>
 

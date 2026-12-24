@@ -20,6 +20,7 @@ export const PublicShell: React.FC<{ children: React.ReactNode }> = ({ children 
     { label: content.nav.community, route: 'community' },
     { label: content.nav.school, route: 'school' },
     { label: content.nav.restart, route: 'restart' },
+    { label: content.nav.restartFund || 'Restart Fund', route: 'restart/fund' },
     { label: content.nav.faq, route: 'faq' },
   ];
 
@@ -69,7 +70,7 @@ export const PublicShell: React.FC<{ children: React.ReactNode }> = ({ children 
           {/* Brand Logo */}
           <div
             onClick={() => handleNavClick('')}
-            className="cursor-pointer flex items-center gap-3 select-none"
+            className="cursor-pointer flex items-center gap-3 select-none shrink-0"
             role="button"
             tabIndex={0}
           >
@@ -87,14 +88,14 @@ export const PublicShell: React.FC<{ children: React.ReactNode }> = ({ children 
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+          <nav className="hidden lg:flex items-center justify-start gap-0.5 xl:gap-1 min-w-0 flex-1 overflow-x-auto">
             {navLinks.map((item) => {
               const isActive = route === item.route;
               return (
                 <button
                   key={item.route}
                   onClick={() => handleNavClick(item.route)}
-                  className={`px-1.5 xl:px-2.5 py-1.5 text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-1.5 xl:px-2 py-1.5 text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-[#0B2346] border-b-2 border-[#0B2346]'
                       : 'text-gray-600 hover:text-[#0B2346]'
@@ -107,7 +108,7 @@ export const PublicShell: React.FC<{ children: React.ReactNode }> = ({ children 
           </nav>
 
           {/* Right Area: Locale Switcher & Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 xl:gap-3 shrink-0">
             {/* Language Selector */}
             <div className="flex items-center border border-[#E2E8F0] p-0.5 bg-gray-50">
               <Globe className="w-3.5 h-3.5 mx-1.5 text-gray-400" />
@@ -281,6 +282,11 @@ export const PublicShell: React.FC<{ children: React.ReactNode }> = ({ children 
                 <li>
                   <button onClick={() => handleNavClick('restart')} className="hover:text-white transition-colors cursor-pointer">
                     {content.nav.restart}
+                  </button>
+                </li>
+                <li>
+                  <button onClick={() => handleNavClick('restart/fund')} className="hover:text-white transition-colors cursor-pointer">
+                    {content.nav.restartFund || 'Restart Fund'}
                   </button>
                 </li>
               </ul>

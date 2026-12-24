@@ -484,10 +484,10 @@ export const ShopPage: React.FC = () => {
               </h3>
               <p className="text-xs text-gray-600 leading-relaxed">
                 {locale === 'ar'
-                  ? 'رمز مكون من 16 خانة يؤكد أصالة العبوة ويفعل حق الوصول إلى منصة ZIRON والمجتمع.'
+                  ? 'رمز فريد مكون من 16 حرفًا أبجديًا رقميًا (20 مع الشرطات، ZR-1M) أو 18 حرفًا (22 مع الشرطات) للرموز السابقة (PH01/PH02/PH03/BNDL) يؤكد أصالة العبوة ويفعل حق الوصول إلى منصة ZIRON والمجتمع.'
                   : locale === 'fr'
-                  ? 'Code unique de 16 caractères pour authentifier le flacon et débloquer les modules ZIRON.'
-                  : 'Unique 16-character code verifying product authenticity and provisioning your participant access in ZIRON Hub.'}
+                  ? 'Code unique de 16 caractères alphanumériques (20 avec tirets, ZR-1M) ou 18 caractères (22 avec tirets) pour les anciens codes (PH01/PH02/PH03/BNDL) pour authentifier le flacon et débloquer les modules ZIRON.'
+                  : 'Unique 16-character alphanumeric code (20 with hyphens, ZR-1M) — or 18 alphanumeric characters (22 with hyphens) for legacy PH01/PH02/PH03/BNDL codes — verifying product authenticity and provisioning your participant access in ZIRON Hub.'}
               </p>
             </div>
           </div>

@@ -322,7 +322,7 @@ export interface BatchModel {
 
 export interface ProductCodeModel {
   id: string;
-  code: string; // e.g. ZR-PH01-XXXX-XXXX-XXXX
+  code: string; // e.g. ZR-1M-XXXX-XXXX-XXXX (legacy: ZR-PH01-XXXX-XXXX-XXXX)
   normalizedCode?: string;
   batchId: string;
   batchNumber?: string;

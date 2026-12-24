@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import { CANONICAL_CATALOG_SKUS } from '@/lib/codes/productCodeGenerator';
 import { ROLE_PERMISSIONS, hasPermission } from '@/lib/rbac/permissions';
 import { AppRole } from '@/types/rbac';
@@ -132,13 +134,23 @@ describe('Manufacturing Admin UI & Workflow Integration', () => {
   });
 
   describe('SKU Catalog Integration', () => {
-    it('has all canonical catalog SKUs with phase definitions', () => {
-      const requiredSkus = ['ZR-PH01-30C', 'ZR-PH02-30C', 'ZR-PH03-30C'];
+    it('has all canonical catalog SKUs with phase definitions and defaults CreateBatchModal to ZR-1M-30C', () => {
+      const requiredSkus = ['ZR-1M-30C', 'ZR-PH01-30C', 'ZR-PH02-30C', 'ZR-PH03-30C', 'ZR-BNDL-90C'];
       for (const sku of requiredSkus) {
         expect(CANONICAL_CATALOG_SKUS[sku]).toBeDefined();
         expect(CANONICAL_CATALOG_SKUS[sku].name).toBeDefined();
         expect(CANONICAL_CATALOG_SKUS[sku].phasePrefix).toBeDefined();
       }
+      expect(CANONICAL_CATALOG_SKUS['ZR-1M-30C'].phasePrefix).toBe('1M');
+      expect(CANONICAL_CATALOG_SKUS['ZR-1M-30C'].phase).toBe(1);
+      expect(CANONICAL_CATALOG_SKUS['ZR-3M-90C']).toBeUndefined();
+
+      const modalSource = fs.readFileSync(
+        path.resolve(process.cwd(), 'src/components/admin/manufacturing/CreateBatchModal.tsx'),
+        'utf-8'
+      );
+      expect(modalSource).toContain("useState('ZR-1M-30C')");
+      expect(modalSource).toContain("setProductSku('ZR-1M-30C')");
     });
   });
 

@@ -163,7 +163,7 @@ export const VerifyPage: React.FC = () => {
                 htmlFor="verification-code-input"
                 className="block text-xs font-bold uppercase tracking-wider text-[#0B2346] mb-2"
               >
-                {v.inputLabel} ({locale === 'ar' ? 'النمط:' : locale === 'fr' ? 'Format :' : 'Format:'} ZR-XXXX-XXXX-XXXX)
+                {v.inputLabel} ({locale === 'ar' ? 'النمط:' : locale === 'fr' ? 'Format :' : 'Format:'} ZR-1M-XXXX-XXXX-XXXX)
               </label>
 
               <div className="flex flex-col sm:flex-row gap-3">
@@ -327,13 +327,13 @@ export const VerifyPage: React.FC = () => {
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed">
               {locale === 'ar'
-                ? 'تحتوي كل عبوة أصلية من ZIRON على ملصق أمان فردي يقع مباشرة أسفل طوق العنق. اكشط الطبقة الفضية الواقية برفق باستخدام عملة معدنية لكشف الرمز المكون من 16 خانة.'
+                ? 'تحتوي كل عبوة أصلية من ZIRON على ملصق أمان فردي يقع مباشرة أسفل طوق العنق. اكشط الطبقة الفضية الواقية برفق باستخدام عملة معدنية لكشف الرمز الأبجدي الرقمي: 16 حرفًا (20 مع الشرطات) لرموز ZR-1M الجديدة، أو 18 حرفًا (22 مع الشرطات) للرموز السابقة (PH01/PH02/PH03/BNDL).'
                 : locale === 'fr'
-                ? 'Chaque flacon ZIRON authentique comporte une étiquette de sécurité individualisée située juste sous le col. Grattez délicatement le revêtement protecteur avec une pièce pour révéler votre code de 16 caractères.'
-                : 'Every genuine ZIRON container features an individualized security label positioned directly beneath the neck collar. Scratch off the opaque protective coating gently with a coin to reveal your 16-character code.'}
+                ? 'Chaque flacon ZIRON authentique comporte une étiquette de sécurité individualisée située juste sous le col. Grattez délicatement le revêtement protecteur avec une pièce pour révéler votre code alphanumérique : 16 caractères (20 avec tirets) pour les nouveaux codes ZR-1M, ou 18 caractères (22 avec tirets) pour les anciens codes (PH01/PH02/PH03/BNDL).'
+                : 'Every genuine ZIRON container features an individualized security label positioned directly beneath the neck collar. Scratch off the opaque protective coating gently with a coin to reveal your alphanumeric code: 16 characters (20 including hyphens) for new ZR-1M codes, or 18 characters (22 including hyphens) for legacy PH01/PH02/PH03/BNDL codes.'}
             </p>
             <div className="p-3 bg-gray-50 border border-gray-200 font-mono text-xs text-gray-700">
-              Format: ZR-XXXX-XXXX-XXXX (Alphanumeric)
+              Format: ZR-1M-XXXX-XXXX-XXXX (16 alphanumeric / 20 with hyphens) · Legacy PH01/PH02/PH03/BNDL (18 alphanumeric / 22 with hyphens)
             </div>
           </div>
 

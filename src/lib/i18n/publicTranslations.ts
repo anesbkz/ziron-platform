@@ -625,7 +625,7 @@ export const PUBLIC_TRANSLATIONS: Record<Locale, PublicTranslations> = {
       subtitle:
         'Verify the cryptographic authenticity of your ZIRON container before initial use.',
       inputLabel: 'Unique Product Verification Code',
-      inputPlaceholder: 'ZR-XXXX-XXXX-XXXX',
+      inputPlaceholder: 'ZR-1M-XXXX-XXXX-XXXX',
       verifyBtn: 'Verify Authenticity',
       useDemoCodeBtn: 'Insert Sample Code',
       scanQrBtn: 'Scan Container QR Code',
@@ -1169,7 +1169,7 @@ export const PUBLIC_TRANSLATIONS: Record<Locale, PublicTranslations> = {
       subtitle:
         'Vérifiez l’authenticité cryptographique de votre flacon ZIRON avant la première utilisation.',
       inputLabel: 'Code Unique de Vérification Produit',
-      inputPlaceholder: 'ZR-XXXX-XXXX-XXXX',
+      inputPlaceholder: 'ZR-1M-XXXX-XXXX-XXXX',
       verifyBtn: 'Vérifier l’Authenticité',
       useDemoCodeBtn: 'Insérer un Code Exemple',
       scanQrBtn: 'Scanner le Code QR du Flacon',
@@ -1713,7 +1713,7 @@ export const PUBLIC_TRANSLATIONS: Record<Locale, PublicTranslations> = {
       subtitle:
         'افحص رمز الأمان المشفر على عبوة ZIRON للتأكد من أصالة المنتج قبل الاستخدام الأول.',
       inputLabel: 'رمز التحقق الفريد للمنتج',
-      inputPlaceholder: 'ZR-XXXX-XXXX-XXXX',
+      inputPlaceholder: 'ZR-1M-XXXX-XXXX-XXXX',
       verifyBtn: 'التحقق من الأصالة',
       useDemoCodeBtn: 'تجربة رمز توضيحي',
       scanQrBtn: 'مسح الرمز البصري QR على العبوة',

@@ -19,7 +19,7 @@ export const CreateBatchModal: React.FC<CreateBatchModalProps> = ({
   onSuccess,
 }) => {
   const [batchNumber, setBatchNumber] = useState('');
-  const [productSku, setProductSku] = useState('ZR-PH01-30C');
+  const [productSku, setProductSku] = useState('ZR-1M-30C');
   const [manufactureDate, setManufactureDate] = useState(() => {
     return new Date().toISOString().split('T')[0];
   });
@@ -37,7 +37,7 @@ export const CreateBatchModal: React.FC<CreateBatchModalProps> = ({
 
   const resetForm = () => {
     setBatchNumber('');
-    setProductSku('ZR-PH01-30C');
+    setProductSku('ZR-1M-30C');
     setNotes('');
     setValidationError(null);
     setServerError(null);

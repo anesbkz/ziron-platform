@@ -93,10 +93,10 @@ export const ZironProductPage: React.FC = () => {
           : 'How do I confirm my container is authentic before opening?',
       a:
         locale === 'ar'
-          ? 'تتميز كل عبوة ZIRON أصلية بختم أمان فريد مقاوم للتلاعب مع رمز تحقق أبجدي رقمي مكون من 16 حرفًا (ZR-XXXX-XXXX-XXXX). أدخل هذا الرمز في بوابة التحقق من المنتج قبل البدء.'
+          ? 'تتميز كل عبوة ZIRON أصلية بختم أمان فريد مقاوم للتلاعب مع رمز تحقق أبجدي رقمي مكون من 16 حرفًا (20 حرفًا مع الشرطات، ZR-1M-XXXX-XXXX-XXXX) للعبوات الحالية أو 18 حرفًا (22 حرفًا مع الشرطات) للرموز السابقة (PH01/PH02/PH03/BNDL). أدخل هذا الرمز في بوابة التحقق من المنتج قبل البدء.'
           : locale === 'fr'
-          ? 'Chaque flacon ZIRON authentique possède un sceau de sécurité individuel inviolable avec un code de vérification à 16 caractères (ZR-XXXX-XXXX-XXXX). Saisissez ce code dans notre portail de vérification.'
-          : 'Every genuine ZIRON container features an individualized, tamper-evident security seal with a unique 16-character alphanumeric verification code (ZR-XXXX-XXXX-XXXX). Enter this code into our Product Verification portal before starting.',
+          ? 'Chaque flacon ZIRON authentique possède un sceau de sécurité individuel inviolable avec un code de vérification de 16 caractères alphanumériques (20 avec tirets, ZR-1M-XXXX-XXXX-XXXX) ou 18 caractères alphanumériques (22 avec tirets) pour les anciens codes (PH01/PH02/PH03/BNDL). Saisissez ce code dans notre portail de vérification.'
+          : 'Every genuine ZIRON container features an individualized, tamper-evident security seal with a unique 16-character alphanumeric verification code (20 including hyphens, ZR-1M-XXXX-XXXX-XXXX), while legacy codes (PH01/PH02/PH03/BNDL) use 18 alphanumeric characters (22 including hyphens). Enter this code into our Product Verification portal before starting.',
     },
   ];
 
@@ -710,7 +710,7 @@ export const ZironProductPage: React.FC = () => {
                 <div className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>
-                    {locale === 'ar' ? 'رمز تسلسلي أبجدي رقمي فريد لكل عبوة (ZR-XXXX-XXXX-XXXX)' : locale === 'fr' ? 'Numéro de série alphanumérique unique (ZR-XXXX-XXXX-XXXX)' : 'Unique alphanumeric container serial (ZR-XXXX-XXXX-XXXX)'}
+                    {locale === 'ar' ? 'رمز تسلسلي أبجدي رقمي فريد لكل عبوة (ZR-1M-XXXX-XXXX-XXXX)' : locale === 'fr' ? 'Numéro de série alphanumérique unique (ZR-1M-XXXX-XXXX-XXXX)' : 'Unique alphanumeric container serial (ZR-1M-XXXX-XXXX-XXXX)'}
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
